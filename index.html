@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Law Case Management System</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Law Case Manager">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Professional Law Case Management System with Mobile Notifications">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    <link rel="apple-touch-icon" href="icons/icon-152x152.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Header Bar -->
+        <div class="mobile-header-bar">
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="mobile-title">
+                <i class="fas fa-balance-scale"></i>
+                <span>Law Case Manager</span>
+            </div>
+            <div class="mobile-actions">
+                <div class="notification-icon" onclick="navigateToSection('notifications')">
+                    <i class="fas fa-bell"></i>
+                    <span id="notification-count" class="notification-badge">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Law Case Manager</span>
+                </div>
+                <button class="mobile-close-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-section="cases">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Cases</span>
+                </div>
+                <div class="nav-item" data-section="call-for">
+                    <i class="fas fa-phone"></i>
+                    <span>CALL FOR</span>
+                </div>
+                <div class="nav-item" data-section="pending">
+                    <i class="fas fa-clock"></i>
+                    <span>Pending</span>
+                </div>
+                <div class="nav-item" data-section="received">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Received</span>
+                </div>
+                <div class="nav-item" data-section="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+                <div class="nav-item" data-section="mobile-settings">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile Settings</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="user-name">Welcome, User</span>
+                    </div>
+                    <div class="notification-icon desktop-only">
+                        <i class="fas fa-bell"></i>
+                        <span id="notification-count-desktop" class="notification-badge">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-cases">0</h3>
+                                <p>Total Cases</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="pending-calls">0</h3>
+                                <p>Pending Calls</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="received-calls">0</h3>
+                                <p>Received Calls</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="active-notifications">0</h3>
+                                <p>Notifications</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div id="recent-activity-list" class="activity-list">
+                                <!-- Activity items will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cases Section -->
+                <section id="cases" class="content-section">
+                    <div class="section-header">
+                        <h2>Case Management</h2>
+                        <button class="btn btn-primary" onclick="openCaseModal()">
+                            <i class="fas fa-plus"></i> <span class="desktop-only">New Case</span>
+                        </button>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="case-search" placeholder="Search cases...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <div id="cases-grid" class="cases-grid">
+                        <!-- Cases will be populated here -->
+                    </div>
+                </section>
+
+                <!-- CALL FOR Section -->
+                <section id="call-for" class="content-section">
+                    <div class="section-header">
+                        <h2>CALL FOR Requests</h2>
+                        <button class="btn btn-primary" onclick="openCallForModal()">
+                            <i class="fas fa-plus"></i> <span class="desktop-only">New Request</span>
+                        </button>
+                    </div>
+                    
+                    <div class="call-for-form">
+                        <div class="form-group">
+                            <label for="call-for-case">Select Case:</label>
+                            <select id="call-for-case" required>
+                                <option value="">Choose a case...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="call-for-number">Number:</label>
+                            <input type="number" id="call-for-number" placeholder="Enter number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="call-for-date">Due Date:</label>
+                            <input type="date" id="call-for-date" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Request</button>
+                    </div>
+                </section>
+
+                <!-- Pending Requests Section -->
+                <section id="pending" class="content-section">
+                    <div class="section-header">
+                        <h2>Pending Requests</h2>
+                    </div>
+                    <div id="pending-list" class="list-container">
+                        <!-- Pending requests will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Received Requests Section -->
+                <section id="received" class="content-section">
+                    <div class="section-header">
+                        <h2>Received Requests</h2>
+                    </div>
+                    <div id="received-list" class="list-container">
+                        <!-- Received requests will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Notifications Section -->
+                <section id="notifications" class="content-section">
+                    <div class="section-header">
+                        <h2>Notifications</h2>
+                        <button class="btn btn-secondary" onclick="markAllAsRead()">
+                            <i class="fas fa-check-double"></i> <span class="desktop-only">Mark All as Read</span>
+                        </button>
+                    </div>
+                    <div id="notifications-list" class="list-container">
+                        <!-- Notifications will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Mobile Settings Section -->
+                <section id="mobile-settings" class="content-section">
+                    <!-- Mobile settings content will be populated here -->
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Case Modal -->
+    <div id="case-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Case</h3>
+                <button class="close-btn" onclick="closeCaseModal()">&times;</button>
+            </div>
+            <form id="case-form">
+                <div class="form-group">
+                    <label for="case-id">Case ID:</label>
+                    <input type="text" id="case-id" placeholder="Enter case ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="case-title">Title:</label>
+                    <input type="text" id="case-title" placeholder="Enter case title" required>
+                </div>
+                <div class="form-group">
+                    <label for="case-description">Description:</label>
+                    <textarea id="case-description" placeholder="Enter case description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="case-parties">Parties:</label>
+                    <input type="text" id="case-parties" placeholder="Enter parties involved">
+                </div>
+                <div class="form-group">
+                    <label for="case-status">Status:</label>
+                    <select id="case-status" required>
+                        <option value="open">Open</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCaseModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Case</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CALL FOR Modal -->
+    <div id="call-for-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New CALL FOR Request</h3>
+                <button class="close-btn" onclick="closeCallForModal()">&times;</button>
+            </div>
+            <form id="call-for-form">
+                <div class="form-group">
+                    <label for="modal-call-for-case">Select Case:</label>
+                    <select id="modal-call-for-case" required>
+                        <option value="">Choose a case...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modal-call-for-number">Number:</label>
+                    <input type="number" id="modal-call-for-number" placeholder="Enter number" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-call-for-date">Due Date:</label>
+                    <input type="date" id="modal-call-for-date" required>
+                    <input type="time" id="modal-call-for-time" value="09:00">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCallForModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Install Prompt -->
+    <div id="install-prompt" class="install-prompt">
+        <div class="install-content">
+            <i class="fas fa-download"></i>
+            <div class="install-text">
+                <h4>Install Law Case Manager</h4>
+                <p>Add to home screen for quick access</p>
+            </div>
+            <button class="btn btn-primary" onclick="installApp()">Install</button>
+            <button class="btn btn-secondary" onclick="dismissInstallPrompt()">Later</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // PWA Installation
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallPrompt();
+        });
+        
+        function showInstallPrompt() {
+            document.getElementById('install-prompt').style.display = 'flex';
+        }
+        
+        function dismissInstallPrompt() {
+            document.getElementById('install-prompt').style.display = 'none';
+        }
+        
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('User accepted the install prompt');
+                } else {
+                    console.log('User dismissed the install prompt');
+                }
+                deferredPrompt = null;
+                dismissInstallPrompt();
+            }
+        }
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!sidebar.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

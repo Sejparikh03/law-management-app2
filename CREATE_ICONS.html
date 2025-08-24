@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Icon Generator - Law Case Management System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .icon-preview {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .icon-display {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .icon-display canvas {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .icon-display label {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #374151;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .download-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #ecfdf5;
+            border-radius: 8px;
+            border: 1px solid #a7f3d0;
+        }
+        .download-section h3 {
+            color: #065f46;
+            margin-top: 0;
+        }
+        .download-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .download-link {
+            background: #10b981;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .download-link:hover {
+            background: #059669;
+        }
+        .instructions {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+            margin-top: 20px;
+        }
+        .instructions h3 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 PWA Icon Generator</h1>
+        <p style="text-align: center; color: #64748b; margin-bottom: 30px;">
+            Generate beautiful icons for your Law Case Management System mobile app
+        </p>
+
+        <div class="controls">
+            <div class="form-group">
+                <label for="iconText">Icon Text:</label>
+                <input type="text" id="iconText" value="L" placeholder="Enter text for icon">
+            </div>
+            
+            <div class="form-group">
+                <label for="iconColor">Icon Color:</label>
+                <input type="color" id="iconColor" value="#3b82f6">
+            </div>
+            
+            <div class="form-group">
+                <label for="backgroundColor">Background Color:</label>
+                <input type="color" id="backgroundColor" value="#1e293b">
+            </div>
+            
+            <div class="form-group">
+                <label for="iconStyle">Icon Style:</label>
+                <select id="iconStyle">
+                    <option value="circle">Circle</option>
+                    <option value="square">Square</option>
+                    <option value="rounded">Rounded Square</option>
+                </select>
+            </div>
+            
+            <button onclick="generateIcons()">Generate Icons</button>
+            <button onclick="downloadAll()">Download All Icons</button>
+        </div>
+
+        <div class="icon-preview">
+            <h3>Icon Preview</h3>
+            <div id="iconContainer"></div>
+        </div>
+
+        <div class="download-section">
+            <h3>📱 Download Icons</h3>
+            <p>Download the generated icons and place them in an <code>icons</code> folder in your app directory.</p>
+            <div class="download-links" id="downloadLinks"></div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Setup Instructions</h3>
+            <ol>
+                <li>Generate your icons using the controls above</li>
+                <li>Download all icon sizes</li>
+                <li>Create an <code>icons</code> folder in your app directory</li>
+                <li>Place all downloaded icons in the <code>icons</code> folder</li>
+                <li>Your PWA will now have proper icons for mobile installation!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const iconSizes = [
+            { size: 16, name: 'icon-16x16.png' },
+            { size: 32, name: 'icon-32x32.png' },
+            { size: 72, name: 'icon-72x72.png' },
+            { size: 96, name: 'icon-96x96.png' },
+            { size: 128, name: 'icon-128x128.png' },
+            { size: 144, name: 'icon-144x144.png' },
+            { size: 152, name: 'icon-152x152.png' },
+            { size: 192, name: 'icon-192x192.png' },
+            { size: 384, name: 'icon-384x384.png' },
+            { size: 512, name: 'icon-512x512.png' }
+        ];
+
+        function generateIcons() {
+            const iconContainer = document.getElementById('iconContainer');
+            const downloadLinks = document.getElementById('downloadLinks');
+            
+            iconContainer.innerHTML = '';
+            downloadLinks.innerHTML = '';
+
+            iconSizes.forEach(iconInfo => {
+                const canvas = document.createElement('canvas');
+                canvas.width = iconInfo.size;
+                canvas.height = iconInfo.size;
+                const ctx = canvas.getContext('2d');
+
+                // Get values
+                const text = document.getElementById('iconText').value || 'L';
+                const iconColor = document.getElementById('iconColor').value;
+                const backgroundColor = document.getElementById('backgroundColor').value;
+                const style = document.getElementById('iconStyle').value;
+
+                // Draw background
+                ctx.fillStyle = backgroundColor;
+                if (style === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(iconInfo.size/2, iconInfo.size/2, iconInfo.size/2, 0, 2 * Math.PI);
+                    ctx.fill();
+                } else if (style === 'rounded') {
+                    const radius = iconInfo.size * 0.1;
+                    ctx.beginPath();
+                    ctx.moveTo(radius, 0);
+                    ctx.lineTo(iconInfo.size - radius, 0);
+                    ctx.quadraticCurveTo(iconInfo.size, 0, iconInfo.size, radius);
+                    ctx.lineTo(iconInfo.size, iconInfo.size - radius);
+                    ctx.quadraticCurveTo(iconInfo.size, iconInfo.size, iconInfo.size - radius, iconInfo.size);
+                    ctx.lineTo(radius, iconInfo.size);
+                    ctx.quadraticCurveTo(0, iconInfo.size, 0, iconInfo.size - radius);
+                    ctx.lineTo(0, radius);
+                    ctx.quadraticCurveTo(0, 0, radius, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(0, 0, iconInfo.size, iconInfo.size);
+                }
+
+                // Draw icon (scales with size)
+                const iconSize = iconInfo.size * 0.6;
+                ctx.fillStyle = iconColor;
+                ctx.font = `bold ${iconSize}px Arial, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, iconInfo.size/2, iconInfo.size/2);
+
+                // Create preview
+                const iconDisplay = document.createElement('div');
+                iconDisplay.className = 'icon-display';
+                iconDisplay.innerHTML = `
+                    <canvas id="canvas-${iconInfo.size}"></canvas>
+                    <label>${iconInfo.size}x${iconInfo.size}</label>
+                `;
+                iconContainer.appendChild(iconDisplay);
+
+                // Copy canvas content
+                const previewCanvas = document.getElementById(`canvas-${iconInfo.size}`);
+                const previewCtx = previewCanvas.getContext('2d');
+                previewCanvas.width = iconInfo.size;
+                previewCanvas.height = iconInfo.size;
+                previewCtx.drawImage(canvas, 0, 0);
+
+                // Create download link
+                const downloadLink = document.createElement('a');
+                downloadLink.href = canvas.toDataURL('image/png');
+                downloadLink.download = iconInfo.name;
+                downloadLink.className = 'download-link';
+                downloadLink.textContent = `${iconInfo.size}x${iconInfo.size}`;
+                downloadLinks.appendChild(downloadLink);
+            });
+        }
+
+        function downloadAll() {
+            iconSizes.forEach(iconInfo => {
+                setTimeout(() => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = iconInfo.size;
+                    canvas.height = iconInfo.size;
+                    const ctx = canvas.getContext('2d');
+
+                    const text = document.getElementById('iconText').value || 'L';
+                    const iconColor = document.getElementById('iconColor').value;
+                    const backgroundColor = document.getElementById('backgroundColor').value;
+                    const style = document.getElementById('iconStyle').value;
+
+                    // Draw background
+                    ctx.fillStyle = backgroundColor;
+                    if (style === 'circle') {
+                        ctx.beginPath();
+                        ctx.arc(iconInfo.size/2, iconInfo.size/2, iconInfo.size/2, 0, 2 * Math.PI);
+                        ctx.fill();
+                    } else if (style === 'rounded') {
+                        const radius = iconInfo.size * 0.1;
+                        ctx.beginPath();
+                        ctx.moveTo(radius, 0);
+                        ctx.lineTo(iconInfo.size - radius, 0);
+                        ctx.quadraticCurveTo(iconInfo.size, 0, iconInfo.size, radius);
+                        ctx.lineTo(iconInfo.size, iconInfo.size - radius);
+                        ctx.quadraticCurveTo(iconInfo.size, iconInfo.size, iconInfo.size - radius, iconInfo.size);
+                        ctx.lineTo(radius, iconInfo.size);
+                        ctx.quadraticCurveTo(0, iconInfo.size, 0, iconInfo.size - radius);
+                        ctx.lineTo(0, radius);
+                        ctx.quadraticCurveTo(0, 0, radius, 0);
+                        ctx.closePath();
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(0, 0, iconInfo.size, iconInfo.size);
+                    }
+
+                    // Draw icon
+                    const iconSize = iconInfo.size * 0.6;
+                    ctx.fillStyle = iconColor;
+                    ctx.font = `bold ${iconSize}px Arial, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(text, iconInfo.size/2, iconInfo.size/2);
+
+                    // Download
+                    const link = document.createElement('a');
+                    link.href = canvas.toDataURL('image/png');
+                    link.download = iconInfo.name;
+                    link.click();
+                }, iconInfo.size * 10); // Stagger downloads
+            });
+        }
+
+        // Generate icons on page load
+        window.addEventListener('load', generateIcons);
+    </script>
+</body>
+</html>

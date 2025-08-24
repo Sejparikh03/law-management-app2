@@ -1,0 +1,3 @@
+(function(window) {
+  window.groove.scriptLoader.load('groove-iframe-shim-loader', 'https://11447344-c647-4855-9011-1d04bc920c8d.widget.cluster.groovehq.com/api/shim/27299f7da6676b065f217a683a418325')
+})(window);

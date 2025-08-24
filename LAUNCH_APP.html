@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Launch Law Case Management System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .launcher {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .status {
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #166534;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        .auto-launch {
+            background: #10b981;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        .auto-launch:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        .countdown {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 20px 0;
+        }
+        .info {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        .info ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .info li {
+            margin: 5px 0;
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher">
+        <div class="logo">⚖️</div>
+        <h1>Law Case Management System</h1>
+        
+        <div class="status">
+            <strong>🚀 Auto-launching in <span id="countdown">5</span> seconds...</strong>
+        </div>
+        
+        <div class="countdown" id="countdown-display">5</div>
+        
+        <a href="index.html" class="btn auto-launch" id="launch-btn">🚀 Launch Now</a>
+        
+        <div class="info">
+            <h3>📋 What's Included:</h3>
+            <ul>
+                <li>✅ Professional case management</li>
+                <li>✅ CALL FOR workflow system</li>
+                <li>✅ Deadline notifications</li>
+                <li>✅ Responsive design (mobile/desktop)</li>
+                <li>✅ Local data storage</li>
+            </ul>
+        </div>
+        
+        <div class="info">
+            <h3>🎯 Demo Account:</h3>
+            <p><strong>Email:</strong> demo@example.com<br>
+            <strong>Password:</strong> demo123</p>
+        </div>
+        
+        <a href="README.md" class="btn">📖 Documentation</a>
+        <a href="QUICK_START.html" class="btn">🏠 Back to Quick Start</a>
+    </div>
+
+    <script>
+        // Auto-launch countdown
+        let countdown = 5;
+        const countdownElement = document.getElementById('countdown');
+        const countdownDisplay = document.getElementById('countdown-display');
+        const launchBtn = document.getElementById('launch-btn');
+        
+        const timer = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            countdownDisplay.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(timer);
+                // Auto-launch the main application
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+        
+        // Manual launch button
+        launchBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            window.location.href = 'index.html';
+        });
+        
+        // Check if main app files exist
+        window.addEventListener('load', () => {
+            // Simple check for required files
+            const requiredFiles = ['index.html', 'styles.css', 'script.js'];
+            let missingFiles = [];
+            
+            requiredFiles.forEach(file => {
+                fetch(file)
+                    .then(response => {
+                        if (!response.ok) {
+                            missingFiles.push(file);
+                        }
+                    })
+                    .catch(() => {
+                        missingFiles.push(file);
+                    });
+            });
+            
+            // Show warning if files are missing
+            setTimeout(() => {
+                if (missingFiles.length > 0) {
+                    const status = document.querySelector('.status');
+                    status.innerHTML = `<strong>⚠️ Warning:</strong> Some files may be missing: ${missingFiles.join(', ')}<br>
+                    Please ensure all files are in the same folder.`;
+                    status.style.background = '#fef3c7';
+                    status.style.borderColor = '#fde68a';
+                    status.style.color = '#92400e';
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
